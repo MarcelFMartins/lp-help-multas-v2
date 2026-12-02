@@ -3,7 +3,8 @@
  *
  * O lead vai para a Sults (Expansão, via /api/sults-lead) e para o Marketing Hub
  * (ranking de anúncios por UTM). Sem n8n, CRM antigo, CRM de teste ou Sheets.
- * Lead confirmado dispara o evento Lead no Pixel da Meta próprio da página.
+ * Lead confirmado dispara o evento Lead no Pixel da Meta próprio da página e o evento
+ * "lead_oportunidade" no dataLayer (conversão "Lead - LP Franquia" do Google Ads via GTM-58XHCM78).
  * O formulário de origem e as UTMs vão na descrição do negócio.
  */
 
@@ -16,11 +17,17 @@ export const OPORTUNIDADE_THANKS = `${OPORTUNIDADE_SLUG}/obrigado`;
 
 /**
  * Marca (sessionStorage) de que o lead foi confirmado pela Sults.
- * O index.html só carrega a Google Tag (conversão do Google Ads) na página de obrigado
- * se essa marca existir — quem abre o link do obrigado direto não gera conversão.
+ * O index.html só carrega o Google Tag Manager na página de obrigado (conversão secundária
+ * "Contato" do Google Ads) se essa marca existir — quem abre o link do obrigado direto não gera conversão.
  * Se mudar o nome aqui, mude também no index.html.
  */
 export const OPORTUNIDADE_LEAD_FLAG = "op_lead_ok";
+
+/**
+ * Evento do dataLayer que dispara a conversão PRINCIPAL "Lead - LP Franquia" do Google Ads
+ * (conta 836-484-1446) no container GTM-58XHCM78. Se mudar o nome aqui, mude o acionador no GTM.
+ */
+export const OPORTUNIDADE_GTM_LEAD_EVENT = "lead_oportunidade";
 
 /** Pixel da Meta exclusivo da /oportunidade (inicializado no index.html). */
 export const OPORTUNIDADE_META_PIXEL_ID = "2204005137155131";
@@ -108,17 +115,41 @@ export async function submitOportunidadeLead(data: OportunidadeFormData, origem:
     /* sessionStorage indisponível (ex.: modo restrito) — segue sem a marca */
   }
 
-  /* 4. Meta Pixel — evento padrão Lead, só com lead confirmado pela Sults.
+  const eventID = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+  const waits: Promise<unknown>[] = [];
+
+  /* 4. Google Ads (via GTM) — conversão principal "Lead - LP Franquia", só com lead confirmado.
+        O eventCallback avisa quando as tags do GTM terminaram; o timeout cobre GTM bloqueado/lento. */
+  if (window.dataLayer) {
+    waits.push(
+      new Promise<void>((resolve) => {
+        const done = setTimeout(resolve, 1500);
+        window.dataLayer!.push({
+          event: OPORTUNIDADE_GTM_LEAD_EVENT,
+          lead_event_id: eventID,
+          lead_origem: origem,
+          eventTimeout: 1500,
+          eventCallback: () => {
+            clearTimeout(done);
+            resolve();
+          },
+        });
+      }),
+    );
+    logEvent(origem, "pixel_event", `dataLayer ${OPORTUNIDADE_GTM_LEAD_EVENT} enviado (Google Ads)`, { eventID });
+  }
+
+  /* 5. Meta Pixel — evento padrão Lead, só com lead confirmado pela Sults.
         Espera um pouco antes do redirect para o hit não ser cancelado pela navegação. */
   if (window.fbq) {
-    const eventID = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     window.fbq("trackSingle", OPORTUNIDADE_META_PIXEL_ID, "Lead", { content_name: origem }, { eventID });
     logEvent(origem, "pixel_event", "fbq trackSingle Lead disparado", {
       pixelId: OPORTUNIDADE_META_PIXEL_ID,
       eventID,
     });
-    await new Promise((r) => setTimeout(r, 400));
+    waits.push(new Promise((r) => setTimeout(r, 400)));
   }
 
+  await Promise.all(waits);
   window.location.href = OPORTUNIDADE_THANKS;
 }
