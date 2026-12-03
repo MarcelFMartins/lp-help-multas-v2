@@ -517,7 +517,7 @@ export default function ThankYouPage() {
               Prefere adiantar a conversa? Fale direto com a gente.
             </p>
             <a
-              href="https://wa.me/554298673007"
+              href="https://wa.me/554288104979"
               className="inline-flex items-center gap-2.5 px-9 py-4 rounded-xl font-body font-bold text-sm uppercase tracking-wider transition-all duration-200 hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] shadow-lg animate-[bounce_4s_infinite] bg-[#22c55e] text-white"
             >
               <WaSvg cls="w-5 h-5" />
