@@ -28,13 +28,20 @@ export default function HeroSectionOp() {
 
             <span className="gold-line" />
 
-            <h1 className="font-display text-4xl lg:text-[64px] font-black text-white leading-[1.1] tracking-tight mb-4">
-              VOCÊ VENDE.{" "}
-              <br /><span className="text-gold">NÓS EXECUTAMOS TODA A OPERAÇÃO.</span>
+            {/*
+              Promessa com ganho concreto + tamanho do mercado.
+              Números = os mesmos da seção "O Mercado" (faturamento médio R$ 30 mil/mês,
+              ticket R$ 616 × 52 vendas). TODO: confirmar com a franqueadora se é média
+              ou "até" e trocar "bilhões" pelo número do mercado quando houver fonte.
+            */}
+            <h1 className="font-display text-4xl lg:text-[52px] font-black text-white leading-[1.1] tracking-tight mb-4">
+              R$&nbsp;30&nbsp;MIL/MÊS DE FATURAMENTO.{" "}
+              <br /><span className="text-gold">METADE É SUA.</span>
             </h1>
 
             <p className="font-body text-lg text-white/80 leading-relaxed mb-7 max-w-lg font-semibold">
-              <span className="text-gold">Sem Royalties e 50% da venda no seu bolso.</span> <span><br />Nós cuidamos de todo o resto.</span>
+              Média das franquias Help, num mercado de multas que movimenta <span className="text-gold">bilhões por ano</span>.
+              <br />Sem royalties: você vende, nós executamos toda a operação.
             </p>
 
             <div className="flex items-stretch gap-0 mb-8">
@@ -74,7 +81,7 @@ export default function HeroSectionOp() {
                   Oportunidade 2026
                 </p>
                 <p className="text-white/70 font-body text-[11px] font-semibold leading-tight">
-                  Até R$ 500 Mil / ano
+                  Média de R$ 30 mil / mês
                 </p>
               </div>
             </div>

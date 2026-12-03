@@ -1,5 +1,5 @@
 /*
- * Carrega os pesos 800/900 da Montserrat só nas páginas da Black Help Multas
+ * Carrega os pesos 800/900 da Montserrat só nas páginas da /oportunidade
  * (o index.html carrega até 700; o restante do site não muda).
  */
 import { useEffect } from "react";

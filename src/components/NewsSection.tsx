@@ -9,7 +9,11 @@ import { ExternalLink } from "lucide-react";
 import { Play } from "lucide-react";
 import { useRef } from "react";
 
-export default function NewsSection({ robustImages = false }: { robustImages?: boolean }) {
+/**
+ * `noLinks` — usado em LPs de cadastro (/oportunidade): os cards continuam como
+ * prova, mas não abrem a matéria em outro site (o visitante não sai da página).
+ */
+export default function NewsSection({ robustImages = false, noLinks = false }: { robustImages?: boolean; noLinks?: boolean }) {
   const { ref: titleRef, inView: titleInView } = useInView();
   const { ref: newsRef, inView: newsInView } = useInView();
 
@@ -174,9 +178,7 @@ export default function NewsSection({ robustImages = false }: { robustImages?: b
           {news.map((item, idx) => (
             <a
               key={idx}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(noLinks ? {} : { href: item.link, target: "_blank", rel: "noopener noreferrer" })}
               className="block"
             >
               <div
@@ -280,15 +282,17 @@ export default function NewsSection({ robustImages = false }: { robustImages?: b
                             </p>
                           </div>
 
-                          <div
-                            className="w-10 h-10 rounded-full
-                            bg-gold/10 border border-gold/20
-                            flex items-center justify-center
-                            group-hover:bg-gold/20
-                            transition-all duration-300"
-                          >
-                            <ExternalLink className="w-4 h-4 text-gold" />
-                          </div>
+                          {!noLinks && (
+                            <div
+                              className="w-10 h-10 rounded-full
+                              bg-gold/10 border border-gold/20
+                              flex items-center justify-center
+                              group-hover:bg-gold/20
+                              transition-all duration-300"
+                            >
+                              <ExternalLink className="w-4 h-4 text-gold" />
+                            </div>
+                          )}
                         </div>
                       </div>
                     </>

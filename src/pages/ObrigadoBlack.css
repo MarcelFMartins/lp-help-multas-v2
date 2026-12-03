@@ -1,4 +1,4 @@
-/* Página de obrigado — Black Help Multas (/oportunidade/obrigado) */
+/* Página de obrigado da LP /oportunidade (/oportunidade/obrigado) */
 
 .ob {
   font-family: "Montserrat", sans-serif;
@@ -57,83 +57,23 @@
   border-radius: 4px;
 }
 
-/* ── vídeo / thumbnail ── */
-.ob-video {
+/* ── card "o que acontece no grupo" ── */
+.ob-card {
   border-radius: 18px;
-  overflow: hidden;
-  border: 1.5px solid rgba(245, 197, 24, 0.6);
-  background: #0f1a2a;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(245, 197, 24, 0.12);
+  border: 1.5px solid rgba(245, 197, 24, 0.45);
+  background: rgba(15, 26, 42, 0.78);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 60px rgba(245, 197, 24, 0.08);
 }
-.ob-thumb {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-  text-align: left;
-  background: linear-gradient(135deg, #1d3047 0%, #0f1a2a 70%);
-  color: #fff;
-  container-type: inline-size;
-}
-.ob-thumb-cover {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0% 50%;
-  transition: transform 0.5s ease, filter 0.3s ease;
-}
-.ob-thumb:hover .ob-thumb-cover { transform: scale(1.02); filter: brightness(1.05); }
-
-.ob-tag {
-  position: absolute;
-  top: 4%;
-  left: 2.5%;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(10, 14, 22, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: clamp(8px, 1.6cqw, 11px);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.ob-tag-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #ef4444;
-  animation: ob-blink 1.4s ease-in-out infinite;
-}
-@keyframes ob-blink { 50% { opacity: 0.3; } }
-
-.ob-play {
-  position: absolute;
-  left: 67%;
-  top: 83%;
-  translate: -50% -50%;
-  width: clamp(40px, 11cqw, 86px);
-  aspect-ratio: 1;
+.ob-card-icon {
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5c518;
-  color: #111;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.6), 0 10px 30px rgba(0, 0, 0, 0.5);
-  animation: ob-ring 2s ease-out infinite;
-  transition: transform 0.25s ease;
-}
-.ob-thumb:hover .ob-play { transform: scale(1.08); }
-@keyframes ob-ring {
-  0%   { box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.55), 0 10px 30px rgba(0, 0, 0, 0.5); }
-  100% { box-shadow: 0 0 0 18px rgba(245, 197, 24, 0), 0 10px 30px rgba(0, 0, 0, 0.5); }
+  flex-shrink: 0;
+  background: rgba(245, 197, 24, 0.14);
+  color: #f5c518;
 }
 
 /* ── CTA verde ── */
@@ -158,6 +98,44 @@
 .ob-cta:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 7px 0 #179c48, 0 0 55px rgba(37, 211, 102, 0.5); }
 .ob-cta:active { transform: translateY(5px); box-shadow: 0 1px 0 #179c48, 0 0 30px rgba(37, 211, 102, 0.3); }
 
+/* ── vídeo ── */
+.ob-video {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 197, 24, 0.4);
+  background: #000;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 60px rgba(245, 197, 24, 0.12);
+}
+.ob-play {
+  width: clamp(64px, 16vw, 96px);
+  height: clamp(64px, 16vw, 96px);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5c518;
+  color: #1c2a3a;
+  box-shadow: 0 0 50px rgba(245, 197, 24, 0.65), 0 0 110px rgba(245, 197, 24, 0.25);
+  transition: transform 0.25s ease;
+}
+.group:hover .ob-play { transform: scale(1.08); }
+
+/* ── link secundário do WhatsApp ── */
+.ob-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(37, 211, 102, 0.6);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ob-wa svg { color: #25d366; }
+.ob-wa:hover { background: rgba(37, 211, 102, 0.12); border-color: #25d366; }
+
 /* ── entrada ── */
 .ob-fade { animation: ob-fade-up 0.6s ease both; }
 @keyframes ob-fade-up {
@@ -166,5 +144,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ob-bar-fill, .ob-tag-dot, .ob-play, .ob-fade { animation: none; }
+  .ob-bar-fill, .ob-fade { animation: none; }
 }

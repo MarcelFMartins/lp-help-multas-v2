@@ -1,17 +1,23 @@
 /*
- * ObrigadoBlack — página de obrigado da LP /oportunidade (Black Help Multas)
+ * ObrigadoBlack — página de obrigado da LP /oportunidade
+ * (o nome do arquivo ficou da campanha Black; a página não tem mais nada da Black)
  *
- * Objetivo único: levar o lead para o grupo VIP.
- *  1. Barra de progresso "Cadastro 90% concluído · falta só 1 etapa"
- *  2. Título "Falta só uma etapa" + recado do CEO (vídeo ~1 min, 16:9)
- *  3. Botão verde "Entrar no grupo VIP"
+ * Objetivo principal: levar o lead, que já está quente, a falar com um
+ * especialista no WhatsApp.
+ *  1. Barra de progresso "Cadastro concluído 90%"
+ *  2. Título "Cadastro concluído 90%" + vídeo (mesma capa da /obrigado)
+ *  3. Botão verde "Falar com um especialista"
+ *  4. Secundário: o que acontece no grupo das lives + link para entrar
  *
- * Link do grupo e ID do vídeo ficam em src/lib/blackHelp.ts.
+ * Link do grupo fica em src/lib/oportunidadeLive.ts; número do WhatsApp em
+ * src/components/oportunidade/whatsapp.ts.
+ * A conversão do Google Ads continua sendo disparada pelo index.html nesta rota.
  */
 
 import { useState } from "react";
-import { Play } from "lucide-react";
-import { BLACK_CEO_VIDEO_COVER, BLACK_CEO_VIDEO_ID, BLACK_VIP_GROUP_URL } from "@/lib/blackHelp";
+import { BellRing, CalendarDays, DoorOpen, Play } from "lucide-react";
+import { LIVE_GROUP_URL } from "@/lib/oportunidadeLive";
+import { WA_URL } from "@/components/oportunidade/whatsapp";
 import { useHeavyMontserrat } from "@/lib/useHeavyMontserrat";
 import { logEvent } from "@/lib/logger";
 import "./ObrigadoBlack.css";
@@ -24,13 +30,23 @@ const WaIcon = ({ className }: { className: string }) => (
 
 const PAGE = "/oportunidade/obrigado";
 
+/** Vídeo da página (o mesmo que a /obrigado usava para a /oportunidade) e capa igual à da /obrigado */
+const VIDEO_ID = "UfOancwMTv4";
+const VIDEO_COVER = "/image/ThumbObrigado.png";
+
+const BENEFITS = [
+  { icon: CalendarDays, title: "Live a cada 15 dias", text: "Ao vivo com o time da Help Multas, sobre o modelo de franquia." },
+  { icon: BellRing, title: "Você é avisado de cada live", text: "Data, horário e link chegam direto no grupo." },
+  { icon: DoorOpen, title: "Só avisos, sem conversa", text: "Grupo de comunicados. Você sai quando quiser." },
+];
+
 export default function ObrigadoBlack() {
   useHeavyMontserrat();
   const [playing, setPlaying] = useState(false);
 
   const play = () => {
     setPlaying(true);
-    logEvent(PAGE, "action", "Play no recado do CEO");
+    logEvent(PAGE, "action", "Play no vídeo");
   };
 
   return (
@@ -40,8 +56,8 @@ export default function ObrigadoBlack() {
         <div className="mx-auto max-w-[760px]">
           <div className="flex items-center justify-between gap-3 text-[13px] sm:text-[14px] text-[#141a24]">
             <p>
-              <strong className="font-extrabold">Cadastro 90% concluído</strong>
-              <span className="font-medium"> · falta só 1 etapa</span>
+              <strong className="font-extrabold">Cadastro concluído 90%</strong>
+              <span className="font-medium"> · falta só falar com o especialista</span>
             </p>
             <strong className="font-extrabold">90%</strong>
           </div>
@@ -51,13 +67,13 @@ export default function ObrigadoBlack() {
             aria-valuenow={90}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Cadastro 90% concluído"
+            aria-label="Cadastro concluído 90%"
           >
             <div className="ob-bar-fill" style={{ width: "90%" }} />
           </div>
           <div className="mt-2 flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em]">
             <span className="text-[#7a6418]">Dados enviados ✓</span>
-            <span className="text-[#141a24]">Entrar no grupo VIP</span>
+            <span className="text-[#141a24]">Falar com o especialista</span>
           </div>
         </div>
       </div>
@@ -70,72 +86,95 @@ export default function ObrigadoBlack() {
         <div className="relative z-10 w-full max-w-[730px] flex flex-col items-center text-center">
           <img src="/image/H amarelo.png" alt="Help Multas" className="h-14 sm:h-16 w-auto ob-fade" />
 
-          <span className="ob-badge mt-4 ob-fade" style={{ animationDelay: "0.08s" }}>Black Help Multas</span>
+          <span className="ob-badge mt-4 ob-fade" style={{ animationDelay: "0.08s" }}>Último passo</span>
 
           <h1
             className="mt-4 font-black uppercase text-white leading-[1.02] tracking-[-0.01em] text-[34px] sm:text-[48px] lg:text-[52px] ob-fade"
             style={{ animationDelay: "0.16s" }}
           >
-            Falta só <span className="text-[#f5c518]">uma etapa</span>
+            Cadastro concluído <span className="text-[#f5c518]">90%</span>
           </h1>
 
           <p
             className="mt-4 max-w-[560px] text-[15px] sm:text-[17px] leading-relaxed text-white/80 ob-fade"
             style={{ animationDelay: "0.24s" }}
           >
-            Assista ao recado do nosso CEO e <strong className="text-white font-bold">entre no grupo VIP</strong>. É lá que a
-            condição especial da Black Help Multas é anunciada primeiro.
+            Seus dados já chegaram ao nosso time. Para concluir,{" "}
+            <strong className="text-white font-bold">fale com um especialista no WhatsApp</strong> e tire suas dúvidas
+            sobre a franquia Help Multas.
           </p>
 
-          {/* ── vídeo ── */}
-          <div className="ob-video mt-6 w-full ob-fade" style={{ animationDelay: "0.32s" }}>
-            <div className="relative aspect-video">
+          {/* ── vídeo (capa igual à da /obrigado) ── */}
+          <div className="ob-video mt-7 w-full ob-fade" style={{ animationDelay: "0.28s" }}>
+            <div className="relative aspect-video group">
               {playing ? (
                 <iframe
                   className="absolute inset-0 w-full h-full"
-                  src={`https://www.youtube.com/embed/${BLACK_CEO_VIDEO_ID}?autoplay=1&rel=0`}
-                  title="Recado do CEO — Black Help Multas"
+                  src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&rel=0`}
+                  title="Conheça a Help Multas"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />
               ) : (
-                <button type="button" onClick={play} className="ob-thumb group" aria-label="Assistir ao recado do CEO">
-                  {/* capa já traz título, legenda e nome do Roberson */}
-                  <img
-                    src={BLACK_CEO_VIDEO_COVER}
-                    alt="Roberson Alvarenga, CEO da Help Multas — A condição da Black Help Multas. 1 minuto, assista antes de entrar no grupo"
-                    className="ob-thumb-cover"
-                  />
-
-                  <span className="ob-tag">
-                    <span className="ob-tag-dot" /> Recado do CEO
-                  </span>
-
-                  <span className="ob-play">
-                    <Play className="w-[40%] h-[40%] fill-current ml-[6%]" />
+                <button type="button" onClick={play} className="absolute inset-0 w-full h-full cursor-pointer" aria-label="Assistir ao vídeo">
+                  <img src={VIDEO_COVER} alt="Conheça a Help Multas" className="w-full h-full object-cover" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent transition-colors duration-300 group-hover:from-black/70" />
+                  <span className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+                    <span className="ob-play">
+                      <Play className="w-[42%] h-[42%] fill-current ml-[8%]" />
+                    </span>
+                    <span className="text-white text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] bg-black/50 px-4 py-1.5 rounded-full border border-white/10">
+                      Assistir
+                    </span>
                   </span>
                 </button>
               )}
             </div>
           </div>
 
-          {/* ── 3. CTA ── */}
+          {/* ── 3. CTA: falar com o especialista ── */}
           <a
-            href={BLACK_VIP_GROUP_URL}
+            href={WA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => logEvent(PAGE, "action", "Clique em Entrar no grupo VIP")}
-            className="ob-cta mt-6 ob-fade"
-            style={{ animationDelay: "0.4s" }}
+            onClick={() => logEvent(PAGE, "action", "Clique em Falar com especialista no WhatsApp")}
+            className="ob-cta mt-7 ob-fade"
+            style={{ animationDelay: "0.32s" }}
           >
             <WaIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-            Entrar no grupo VIP
+            Falar com um especialista
           </a>
 
           <p className="mt-4 max-w-[380px] text-[13px] leading-snug font-medium text-white/80">
-            Grupo só de avisos da equipe Help Multas.{" "}
-            <strong className="text-[#f5c518] font-bold">A condição sai lá primeiro</strong>, de 01 a 30/11.
+            Atendimento pelo WhatsApp com o{" "}
+            <strong className="text-[#f5c518] font-bold">time de expansão da Help Multas.</strong>
           </p>
+
+          {/* ── 4. grupo das lives (secundário) ── */}
+          <ul className="ob-card mt-9 w-full max-w-[520px] p-5 sm:p-6 flex flex-col gap-4 text-left ob-fade" style={{ animationDelay: "0.4s" }}>
+            {BENEFITS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex items-start gap-3.5">
+                <span className="ob-card-icon">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span>
+                  <span className="block text-[15px] font-extrabold text-white leading-tight">{title}</span>
+                  <span className="block mt-0.5 text-[13px] sm:text-[14px] leading-snug text-white/70">{text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={LIVE_GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => logEvent(PAGE, "action", "Clique em Entrar no grupo das lives")}
+            className="ob-wa mt-5"
+          >
+            <WaIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+            Entrar no grupo das lives
+          </a>
         </div>
 
         <p className="relative z-10 mt-auto pt-12 text-[12px] text-white/45">
