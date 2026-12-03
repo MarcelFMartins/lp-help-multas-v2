@@ -30,11 +30,15 @@
   </script>
   <!-- End Microsoft Clarity -->
 
-  <!-- Google Tag (GTM-57ML3TRK) — na home (/) e na LP /oportunidade.
+  <!-- Google Tag Manager (GTM-58XHCM78, conta gestao@ > "Help Multas Franchising") — na home (/)
+       e na LP /oportunidade. Contém a tag do Google Ads AW-18565647757 (conta 836-484-1446),
+       o Vinculador de conversões e a conversão PRINCIPAL "Lead - LP Franquia", que dispara no
+       evento "lead_oportunidade" do dataLayer (enviado em src/lib/oportunidadeLead.ts só depois
+       que a Sults confirma o lead).
        A home é necessária porque o Google Ads verifica a tag na raiz do domínio
        (sem ela as campanhas ficam "Qualificada (configuração incorreta)").
-       Na /oportunidade/obrigado (conversão "Contato" do Google Ads) só carrega se o lead
-       acabou de ser confirmado pela Sults (marca "op_lead_ok" gravada em
+       Na /oportunidade/obrigado (conversão SECUNDÁRIA "Contato", por carregamento de página) só
+       carrega se o lead acabou de ser confirmado pela Sults (marca "op_lead_ok" gravada em
        src/lib/oportunidadeLead.ts). Quem abre o link do obrigado direto não gera conversão.
        A marca vale 10 min e é apagada ao ser lida (recarregar o obrigado não conta de novo). -->
   <script>
@@ -52,16 +56,16 @@
         if (!leadOk) return;
       }
 
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-57ML3TRK';
-      document.head.appendChild(s);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-58XHCM78';
+      document.head.appendChild(s);
     })();
   </script>
-  <!-- End Google Tag -->
+  <!-- End Google Tag Manager -->
 
   <!-- Meta Pixel Code -->
   <script>

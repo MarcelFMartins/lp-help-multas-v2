@@ -16,5 +16,6 @@ declare global {
       utm_id: string | null;
     };
     fbq?: (...args: unknown[]) => void;
+    dataLayer?: Record<string, unknown>[];
   }
 }
