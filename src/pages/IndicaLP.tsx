@@ -5,6 +5,7 @@ import { Car } from "lucide-react";
 import { logEvent } from "../lib/logger";
 import SearchableSelect from "../components/SearchableSelect";
 import { useCidadesPorUf } from "../hooks/useCidadesPorUf";
+import { sendIndicaLeadToCrm } from "../lib/indicaCrm";
 
 /* ─── Color tokens ─── */
 const NAVY_DEEP = "oklch(0.1998 0.0403 258.29)";
@@ -1167,44 +1168,10 @@ function FormSection() {
       logEvent("Indica (Parceiro)", "pixel_event", "fbq track Lead disparado", { event: "Lead", eventId });
     }
 
-    const payload = {
-      origem: "Landing Page Parceiro",
-      nome,
-      email,
-      whatsapp: wpp,
-      cidade,
-      estado,
-      area,
-      enviadoEm: new Date().toISOString(),
-      event_id: eventId,
-    };
-
     try {
-      // ── N8N
-      const n8nRes = await fetch("https://n8n.helpmultas.com/webhook/forms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!n8nRes.ok) {
-        logEvent("Indica (Parceiro)", "crm_error", "Erro no webhook n8n", { status: n8nRes.status });
-        throw new Error("Erro no webhook");
-      }
-      logEvent("Indica (Parceiro)", "crm_success", "Webhook n8n respondeu com sucesso", { status: n8nRes.status });
-
-      // ── Web3Forms
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: "1f63b8b2-e797-4e97-8308-b9b8509f6449",
-          subject: `Novo Parceiro Landing Page Parceiro – ${nome}`,
-          // to: "SUBSTITUIR@helpmultas.com.br", // ← descomentar quando o e-mail existir
-          from_name: "Parceiro · Landing Page",
-          ...(email && { replyto: email }),
-          ...payload,
-        }),
-      }).catch(() => { });
+      // ── CRM (único destino do formulário)
+      const ok = await sendIndicaLeadToCrm({ nome, whatsapp: wpp, email, cidade, estado });
+      if (!ok) throw new Error("Erro no CRM");
 
       window.location.href = "/sucesso";
     } catch (err) {
